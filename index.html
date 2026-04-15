@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicine Supply Management - Enhanced</title>
+    <style>
+        /*
+        ==================================================
+        1. CSS VARIABLES (Theme and Spacing)
+        ==================================================
+        */
+        :root {
+            /* Colors */
+            --color-primary: #1e88e5; /* Blue */
+            --color-secondary: #00bcd4; /* Cyan */
+            --color-text: #212121;
+            --color-light-text: #f4f4f4;
+            --color-background: #f0f4f8;
+            --color-card-bg: #ffffff;
+            --color-footer-bg: #37474f;
+
+            /* Spacing */
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 1.5rem;
+            --space-lg: 2.5rem;
+            --space-xl: 4rem;
+
+            /* Shadows & Radius */
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.15);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.18);
+            --border-radius: 8px;
+
+            /* Transitions */
+            --transition-duration: 0.3s;
+            --transition-ease: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /*
+        ==================================================
+        2. BOX MODEL & Global Reset
+        ==================================================
+        */
+        *, *::before, *::after {
+            /* Enforce consistent box model for easier layout */
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--color-text);
+            background-color: var(--color-background);
+            min-height: 100vh;
+            /* Flex container for the whole body to push the footer down */
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Utility Container */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: var(--space-md) 0;
+            flex-grow: 1; /* Allows main content to fill available space */
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--color-primary);
+        }
+
+        /*
+        ==================================================
+        3. HEADER (Flexbox & Shadows)
+        ==================================================
+        */
+        .site-header {
+            background: linear-gradient(90deg, var(--color-secondary), var(--color-primary));
+            color: var(--color-light-text);
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-sm) var(--space-md);
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: var(--space-lg); /* Added larger gap for more space between brand and nav */
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        /* Logo styles (circular) */
+        .brand-logo {
+            height: 100px;
+            width: 100px;
+            border-radius: 50%; /* Makes it circular */
+            object-fit: cover; /* Ensures the image fills the circle without distortion */
+            transition: transform var(--transition-duration) var(--transition-ease); /* Smooth transition on hover */
+        }
+        .brand-logo:hover {
+            transform: scale(1.05); /* Slight scale on hover */
+        }
+
+        .brand h1 {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        /* Navigation (Flexbox) */
+        .nav {
+            display: flex;
+            gap: var(--space-md);
+            flex-wrap: nowrap; /* Ensures nav links stay on one line */
+        }
+
+        .nav a {
+            color: var(--color-light-text);
+            font-weight: 500;
+            padding: var(--space-xs) 0;
+            position: relative;
+            transition: opacity var(--transition-duration) var(--transition-ease);
+        }
+
+        .nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* Underline effect on active/hover */
+        .nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0;
+            height: 2px;
+            background-color: white;
+            transition: width var(--transition-duration) var(--transition-ease);
+        }
+
+        .nav a:hover::after {
+            width: 100%;
+        }
+
+        /*
+        ==================================================
+        4. HERO SECTION (Shadows & Glassmorphism)
+        ==================================================
+        */
+        .hero {
+            padding: var(--space-xl) var(--space-lg);
+            margin-bottom: var(--space-xl);
+            text-align: center;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: var(--border-radius);
+            backdrop-filter: blur(10px); /* Glassmorphism effect */
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            /* Animation */
+            opacity: 0;
+            transform: translateY(-20px);
+            animation: fadeInDrop 0.8s forwards var(--transition-ease);
+        }
+
+        @keyframes fadeInDrop {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: var(--space-sm);
+            color: var(--color-primary);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto var(--space-md);
+        }
+
+        /*
+        ==================================================
+        5. BUTTONS (Transitions & Shadows)
+        ==================================================
+        */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-md);
+            margin-top: var(--space-md);
+        }
+
+        .btn {
+            padding: var(--space-sm) var(--space-md);
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color var(--transition-duration) var(--transition-ease),
+                        box-shadow var(--transition-duration) var(--transition-ease),
+                        transform var(--transition-duration) var(--transition-ease);
+            text-align: center;
+            border: none;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: var(--color-light-text);
+        }
+
+        .btn-primary:hover {
+            background-color: #1565c0; /* Darker blue */
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--color-primary);
+            border: 2px solid var(--color-primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(30, 136, 229, 0.1);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .btn-ghost {
+            background-color: transparent;
+            color: var(--color-primary);
+            border: 1px solid var(--color-primary);
+            padding: var(--space-xs) var(--space-sm);
+            font-size: 0.9rem;
+            border-radius: var(--border-radius);
+        }
+
+        .btn-ghost:hover {
+            background-color: var(--color-primary);
+            color: var(--color-light-text);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /*
+        ==================================================
+        6. GRID LINKS (Flexbox/Grid & Transitions)
+        ==================================================
+        */
+        .grid-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-lg);
+            padding-bottom: var(--space-xl);
+        }
+
+        .card {
+            background-color: var(--color-card-bg);
+            padding: var(--space-lg);
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            transition: transform var(--transition-duration) var(--transition-ease),
+                        box-shadow var(--transition-duration) var(--transition-ease);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 200px;
+            /* Staggered Animation for cards */
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.5s forwards var(--transition-ease);
+        }
+
+        /* Staggered animation delays */
+        .grid-links .card:nth-child(1) { animation-delay: 0.3s; }
+        .grid-links .card:nth-child(2) { animation-delay: 0.45s; }
+        .grid-links .card:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: var(--space-xs);
+        }
+
+        .card p {
+            margin-bottom: var(--space-md);
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        /*
+        ==================================================
+        7. FOOTER (Flexbox & Styling)
+        ==================================================
+        */
+        .site-footer {
+            background-color: var(--color-footer-bg);
+            color: var(--color-light-text);
+            padding: var(--space-md);
+            text-align: center;
+            font-size: 0.9rem;
+            /* Flexbox to center content vertically/horizontally */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: auto; /* Pushes footer to the bottom */
+        }
+
+        /*
+        ==================================================
+        8. RESPONSIVE DESIGN (Media Queries)
+        ==================================================
+        */
+
+        /* Tablet/Small Desktop (>= 768px) */
+        @media (min-width: 768px) {
+            .header-inner {
+                padding: var(--space-md) var(--space-xl);
+            }
+
+            .grid-links {
+                /* Adjust gap for larger screens */
+                gap: var(--space-md);
+                /* Allow grid to handle 3-column layout naturally */
+            }
+
+            .hero h2 {
+                font-size: 3rem;
+            }
+        }
+
+        /* Mobile (<= 600px) */
+        @media (max-width: 600px) {
+            .header-inner {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: var(--space-sm) var(--space-md);
+                gap: var(--space-sm); /* Smaller gap on mobile */
+            }
+
+            .brand {
+                width: 100%;
+                justify-content: center;
+                margin-bottom: var(--space-sm);
+            }
+
+            .brand-logo {
+                height: 50px; /* Smaller logo on mobile */
+                width: 50px;
+            }
+
+            .nav {
+                width: 100%;
+                justify-content: space-around;
+                gap: 0;
+                flex-wrap: wrap; /* Allow wrapping if needed on very small screens, but links stay in one line if space allows */
+            }
+
+            .nav a {
+                flex: 1;
+                text-align: center;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .hero {
+                padding: var(--space-lg) var(--space-md);
+                margin-bottom: var(--space-lg);
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .btn-group {
+                flex-direction: column;
+                gap: var(--space-sm);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand">
+                <img src="image1.jpg" alt="Medicine Supply Logo" class="brand-logo" />
+                <h1>Pharmacy Management</h1>
+            </div>
+            <nav class="nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="add_medicine.html">Add Medicine</a>
+                <a href="edit_medicine.html">Edit Medicine</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h2>Welcome to Pharmacy Management System 💊</h2>
+            <p>Manage, track, and organize your medicine inventory with ease and efficiency.</p>
+    
+        </section>
+
+        <section class="grid-links">
+            <div class="card">
+                <div>
+                    <h3>🏠 Dashboard</h3>
+                    <p>View and manage your medicine stock overview.</p>
+                </div>
+                <a href="dashboard.html" class="btn btn-ghost">Go to Dashboard</a>
+            </div>
+            <div class="card">
+                <div>
+                    <h3>➕ Add Medicine</h3>
+                    <p>Add new medicines and update their details.</p>
+                </div>
+                <a href="add_medicine.html" class="btn btn-ghost">Add Now</a>
+            </div>
+            <div class="card">
+                <div>
+                    <h3>✏️ Edit Medicine</h3>
+                    <p>Update or correct existing medicine data.</p>
+                </div>
+                <a href="edit_medicine.html" class="btn btn-ghost">Edit Details</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2025 Medicine Supply Management | Designed by PharmaCo</p>
+    </footer>
+
+</body>
+</html>

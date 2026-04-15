@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Add Medicine</title>
+  <!-- CSS Framework: Bootstrap for responsive grid, utilities, and components -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+  <!-- Additional Framework: Animate.css for dynamic animations (e.g., fade-in, slide-in) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <!-- Custom CSS for box model, flexbox, responsive design, shadows, dynamic moves (animations), and transitions -->
+  <style>
+    /* Reset and base styles using box model */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Modern font */
+      line-height: 1.6;
+      background: linear-gradient(135deg, #f4f4f4 0%, #e9ecef 100%); /* Gradient background for dynamic feel */
+      color: #333;
+      padding: 20px; /* Box model: padding */
+      animation: fadeIn 1s ease-in; /* Dynamic animation: fade in on load */
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Header with flexbox and dynamic animations */
+    .site-header {
+      background-color: #007bff;
+      color: white;
+      padding: 1rem 2rem; /* Box model: padding */
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Enhanced shadow */
+      display: flex; /* Flexbox */
+      justify-content: space-between; /* Flexbox: space between */
+      align-items: center; /* Flexbox: center vertically */
+      flex-wrap: wrap; /* Flexbox: wrap */
+      border-radius: 8px; /* Box model: border-radius */
+      animation: slideInLeft 0.8s ease-out; /* Dynamic animation: slide in from left */
+    }
+
+    @keyframes slideInLeft {
+      from { transform: translateX(-100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .logo {
+      width: 100px; /* Reduced size for logo */
+      height: 100px; /* Fixed height */
+      border-radius: 50%; /* Circular logo */
+      object-fit: cover; /* Maintain aspect ratio */
+      margin-right: 1rem; /* Space between logo and title */
+      animation: bounceIn 1s ease-out 0.5s both; /* Dynamic animation: bounce in with delay */
+    }
+
+    .site-header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+      animation: bounceIn 1s ease-out 0.5s both; /* Dynamic animation: bounce in with delay */
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.3); opacity: 0; }
+      50% { transform: scale(1.05); }
+      70% { transform: scale(0.9); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .site-header nav {
+      display: flex; /* Flexbox */
+      gap: 1rem; /* Flexbox: gap */
+    }
+
+    .site-header nav a {
+      color: white;
+      text-decoration: none;
+      padding: 0.5rem 1rem; /* Box model: padding */
+      border-radius: 4px; /* Box model: border-radius */
+      transition: all 0.3s ease; /* Enhanced transitions: multiple properties */
+      position: relative; /* For dynamic underline effect */
+    }
+
+    .site-header nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: white;
+      transition: width 0.3s ease; /* Dynamic transition for underline */
+    }
+
+    .site-header nav a:hover::after {
+      width: 100%; /* Dynamic move: underline expands */
+    }
+
+    .site-header nav a:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px); /* Dynamic move: lift on hover */
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Shadow on hover */
+    }
+
+    /* Main container with flexbox, shadows, and animations */
+    .container {
+      max-width: 600px;
+      margin: 2rem auto; /* Center with margin */
+      padding: 2rem; /* Box model: padding */
+      background-color: white;
+      border-radius: 12px; /* Box model: border-radius */
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); /* Enhanced shadow */
+      display: flex; /* Flexbox */
+      flex-direction: column; /* Flexbox: column */
+      align-items: center; /* Flexbox: center */
+      animation: fadeInUp 1s ease-out 0.8s both; /* Dynamic animation: fade in up with delay */
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .container h2 {
+      margin-bottom: 1.5rem;
+      color: #007bff;
+      animation: slideInDown 0.8s ease-out 1s both; /* Dynamic animation: slide in down */
+    }
+
+    @keyframes slideInDown {
+      from { transform: translateY(-50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Form with flexbox and dynamic transitions */
+    #addForm {
+      width: 100%;
+      display: flex; /* Flexbox */
+      flex-direction: column; /* Flexbox: column */
+      gap: 1.5rem; /* Flexbox: gap */
+      animation: zoomIn 0.6s ease-out 1.2s both; /* Dynamic animation: zoom in */
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    #addForm label {
+      display: flex; /* Flexbox */
+      flex-direction: column; /* Flexbox: stack */
+      gap: 0.5rem; /* Flexbox: gap */
+      font-weight: bold;
+      transition: transform 0.2s ease; /* Dynamic transition */
+    }
+
+    #addForm label:hover {
+      transform: translateX(5px); /* Dynamic move: slight slide on hover */
+    }
+
+    #addForm input {
+      padding: 0.75rem; /* Box model: padding */
+      border: 2px solid #ddd; /* Box model: border */
+      border-radius: 6px; /* Box model: border-radius */
+      font-size: 1rem;
+      transition: all 0.3s ease; /* Enhanced transitions */
+      background-color: #f8f9fa; /* Light background */
+    }
+
+    #addForm input:focus {
+      border-color: #007bff;
+      box-shadow: 0 0 10px rgba(0, 123, 255, 0.3); /* Shadow on focus */
+      transform: scale(1.02); /* Dynamic move: slight scale on focus */
+      background-color: white;
+    }
+
+    #addForm input[type="number"] {
+      -moz-animation: textfield;
+    }
+
+    #addForm input[type="number"]::-webkit-outer-spin-button,
+    #addForm input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem; /* Box model: padding */
+      background: linear-gradient(45deg, #007bff, #0056b3); /* Gradient for dynamic look */
+      color: white;
+      border: none; /* Box model: border */
+      border-radius: 6px; /* Box model: border-radius */
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: bold;
+      transition: all 0.3s ease; /* Enhanced transitions */
+      align-self: flex-start; /* Flexbox: align */
+      position: relative; /* For dynamic effect */
+      overflow: hidden; /* For ripple effect */
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      transition: width 0.6s, height 0.6s; /* Dynamic ripple effect */
+      transform: translate(-50%, -50%);
+    }
+
+    .btn:hover::before {
+      width: 300px;
+      height: 300px; /* Dynamic move: ripple expands */
+    }
+
+    .btn:hover {
+      background: linear-gradient(45deg, #0056b3, #004085); /* Dynamic gradient change */
+      transform: translateY(-3px) scale(1.05); /* Dynamic move: lift and scale */
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3); /* Enhanced shadow */
+    }
+
+    .btn:active {
+      transform: translateY(-1px) scale(1.02); /* Dynamic move: press effect */
+    }
+
+    /* Responsive design with media queries and flexbox adjustments */
+    @media (max-width: 768px) {
+      .site-header {
+        flex-direction: column; /* Flexbox: stack */
+        text-align: center;
+        padding: 1rem; /* Adjust padding */
+      }
+
+      .logo {
+        width: 40px; /* Smaller on mobile */
+        height: 40px;
+        margin-right: 0.5rem;
+      }
+
+      .site-header h1 {
+        font-size: 1.5rem;
+      }
+
+      .site-header nav {
+        margin-top: 1rem;
+        flex-direction: column; /* Flexbox: stack nav items */
+        gap: 0.5rem;
+      }
+
+      .container {
+        margin: 1rem; /* Reduce margin */
+        padding: 1.5rem; /* Reduce padding */
+        animation-duration: 0.5s; /* Faster animation on mobile */
+      }
+
+      .container h2 {
+        font-size: 1.5rem;
+      }
+
+      #addForm {
+        gap: 1rem; /* Reduce gap */
+      }
+
+      #addForm label {
+        font-size: 0.9rem;
+      }
+
+      #addForm input {
+        padding: 0.6rem;
+      }
+
+      .btn {
+        width: 100%; /* Full width */
+        align-self: stretch; /* Flexbox: stretch */
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 10px;
+      }
+
+      .logo {
+        width: 30px; /* Even smaller */
+        height: 30px;
+      }
+
+      .site-header h1 {
+        font-size: 1.3rem;
+      }
+
+      .container h2 {
+        font-size: 1.3rem;
+      }
+
+      /* Disable some animations on very small screens for performance */
+      .site-header, .container, #addForm {
+        animation: none;
+      }
+    }
+
+    /* Bootstrap utilities: Use classes like d-flex, justify-content-center for additional responsiveness if needed */
+    /* Example: Add 'd-flex justify-content-center' to .container for Bootstrap flexbox */
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div style="display: flex; align-items: center;">
+      <img src="image1.jpg" alt="Logo" class="logo">
+      <h1>Medicine Supply</h1>
+    </div>
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h2>Add Medicine</h2>
+    <form id="addForm">
+      <label>
+        Medicine Name
+        <input name="name" required />
+      </label>
+      <label>
+        Manufacturer
+        <input name="manufacturer" />
+      </label>
+      <label>
+        Quantity
+        <input name="quantity" type="number" min="0" required />
+      </label>
+      <label>
+        Expiry Date
+        <input name="expiry" type="date" required />
+      </label>
+      <label>
+        Notes
+        <input name="notes" />
+      </label>
+      <button type="submit" class="btn">Add</button>
+    </form>
+  </main>
+
+  <!-- Bootstrap JS for interactive components -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous"></script>
+  <script src="script.js"></script>
+</body>
+</html>

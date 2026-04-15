@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Edit Medicine</title>
+  <style>
+    /* Reset and base styles */
+    * {
+      box-sizing: border-box; /* Box model: Ensures padding/borders are included in width/height */
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Arial', sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f4f7fa;
+      transition: background-color 0.3s ease; /* Smooth transition for theme changes if needed */
+    }
+
+    /* Header with Flexbox */
+    .site-header {
+      display: flex; /* Flexbox: Align title and nav horizontally */
+      justify-content: space-between;
+      align-items: center;
+      background-color: #007bff;
+      color: white;
+      padding: 1rem 2rem; /* Box model: Padding for spacing */
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Shadow for depth */
+    }
+    .site-header h1 {
+      font-size: 1.5rem;
+      margin-left: 1rem; /* Space between logo and title */
+    }
+    .site-header nav a {
+      color: white;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      transition: background-color 0.3s ease, transform 0.2s ease; /* Transitions for hover */
+    }
+    .site-header nav a:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      transform: scale(1.05); /* Slight scale on hover */
+    }
+    /* Logo styles */
+    .logo {
+      height: 100px;
+      width: 100px;
+      object-fit: contain; /* Ensures the image fits without distortion */
+      transition: transform 0.3s ease; /* Smooth transition on hover */
+    }
+    .logo:hover {
+      transform: scale(1.05); /* Slight scale on hover for interactivity */
+    }
+
+    /* Main container with Flexbox */
+    .container {
+      max-width: 600px;
+      margin: 2rem auto;
+      padding: 2rem; /* Box model: Padding inside container */
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Shadow for card-like effect */
+      display: flex; /* Flexbox: Center content */
+      flex-direction: column;
+      align-items: center;
+    }
+    .container h2 {
+      margin-bottom: 1.5rem;
+      color: #007bff;
+    }
+
+    /* Form with Flexbox */
+    #editForm {
+      width: 100%;
+      display: flex; /* Flexbox: Stack form elements */
+      flex-direction: column;
+      gap: 1rem; /* Space between elements */
+    }
+    label {
+      display: flex; /* Flexbox: Align label text and input */
+      flex-direction: column;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+    input {
+      padding: 0.75rem; /* Box model: Padding for inputs */
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease; /* Transitions for focus */
+    }
+    input:focus {
+      border-color: #007bff;
+      box-shadow: 0 0 5px rgba(0, 123, 255, 0.5); /* Shadow on focus for accessibility */
+      outline: none;
+    }
+    button.btn {
+      padding: 0.75rem 1.5rem; /* Box model: Padding for button */
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 1rem;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Shadow for button */
+      transition: background-color 0.3s ease, transform 0.2s ease; /* Transitions for hover */
+      align-self: flex-start; /* Flexbox: Align button to start */
+    }
+    button.btn:hover {
+      background-color: #218838;
+      transform: translateY(-2px); /* Lift effect on hover */
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .site-header {
+        flex-direction: column; /* Stack header on small screens */
+        text-align: center;
+        padding: 1rem;
+      }
+      .site-header h1 {
+        margin-left: 0; /* Remove margin on small screens */
+        margin-top: 0.5rem;
+      }
+      .logo {
+        height: 50px; /* Smaller logo on mobile */
+        width: 50px;
+        border-radius: 50%; /* Circular logo */
+      object-fit: cover; /* Maintain aspect ratio */
+      margin-right: 1rem; /* Space between logo and title */
+      animation: bounceIn 1s ease-out 0.5s both; /* Dynamic animation: bounce in with delay */
+      }
+      .container {
+        margin: 1rem;
+        padding: 1rem;
+      }
+      #editForm {
+        gap: 0.75rem;
+      }
+      input, button.btn {
+        width: 100%; /* Full width on mobile */
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <img src="image1.jpg" alt="Medicine Supply Logo" class="logo" />
+    <h1>Medicine Supply</h1>
+    <nav><a href="dashboard.html">Dashboard</a></nav>
+  </header>
+
+  <main class="container" role="main">
+    <h2>Edit Medicine</h2>
+    <form id="editForm">
+      <input type="hidden" name="id" />
+      <label>Medicine Name<input name="name" required /></label>
+      <label>Manufacturer<input name="manufacturer" /></label>
+      <label>Quantity<input name="quantity" type="number" min="0" required /></label>
+      <label>Expiry Date<input name="expiry" type="date" required /></label>
+      <label>Notes<input name="notes" /></label>
+      <button type="submit" class="btn">Save</button>
+    </form>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

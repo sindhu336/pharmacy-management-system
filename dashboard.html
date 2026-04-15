@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Medicine Supply</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">💊</div>
+        <h1>Medicine Stock Dashboard</h1>
+      </div>
+      <nav class="nav">
+        <a href="#" id="logoutBtn">Logout</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container fade-in">
+    <div class="hero">
+      <h2>Welcome, <span id="userName">User</span> 👋</h2>
+      <p>Manage your medicine stock and monitor critical levels.</p>
+    </div>
+
+    <div class="grid-3 mt-1">
+            <div class="card summary-card slide-in-1">
+        <h3 class="card-title">Stock Overview</h3>
+        <p>Total Items: <strong id="totalItems">0</strong></p>
+        <p>Low Stock: <strong id="lowStockCount" class="text-warning">0</strong></p>
+        <p>Expiring Soon: <strong id="expiringSoonCount" class="text-danger">0</strong></p>
+      </div>
+      
+            <div class="card alerts-card slide-in-3">
+        <h3 class="card-title">⚠️ Critical Alerts</h3>
+        <ul id="alertList">
+          <li class="text-muted">No immediate alerts.</li>
+        </ul>
+      </div>
+
+    </div>
+    
+        <div class="grid mt-2">
+      <div class="card slide-in-4">
+        <div class="card-header">
+          <h3 class="card-title">Full Medicine Stock List</h3>
+        </div>
+        <table class="table" id="medicineTable">
+          <thead>
+            <tr><th>Name</th><th>Quantity</th><th>Expiry Date</th><th>Actions</th></tr>
+          </thead>
+          <tbody>
+              </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
